@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EasyMenu
 
-## Getting Started
+Simple restaurant menu management built with Next.js, Prisma, and SQLite (local dev).
 
-First, run the development server:
+## Features
+
+- Public menu at `/?restaurantname=bangalore-kitchen`
+- Admin dashboard at `/admin`
+- Manage restaurants, categories, menu items, prices, availability, and images
+- Password-protected admin area
+
+## Local setup
 
 ```bash
+npm install
+cp .env.example .env
+npx prisma migrate dev
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Home: [http://localhost:3000](http://localhost:3000)
+- Demo menu: [http://localhost:3000/?restaurantname=bangalore-kitchen](http://localhost:3000/?restaurantname=bangalore-kitchen)
+- Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Default admin password (change in `.env`):
 
-## Learn More
+```
+admin123
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | SQLite locally (`file:./prisma/dev.db`), Postgres in production |
+| `ADMIN_PASSWORD` | Password for `/admin/login` |
+| `ADMIN_TOKEN` | Session cookie token value |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## AWS Amplify deployment
 
-## Deploy on Vercel
+1. Push this repo to GitHub
+2. Connect the repo in AWS Amplify Hosting
+3. Amplify uses `amplify.yml`
+4. Set environment variables in the Amplify console:
+   - `DATABASE_URL` (use a hosted Postgres URL for production)
+   - `ADMIN_PASSWORD`
+   - `ADMIN_TOKEN`
+5. Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For production, replace SQLite with PostgreSQL and configure persistent image storage (S3) instead of local `/public/uploads`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+- `npm run dev` — start dev server
+- `npm run build` — production build
+- `npm run db:migrate` — run migrations
+- `npm run db:seed` — seed demo restaurant
